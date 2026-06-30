@@ -17,8 +17,7 @@ private:
     bool _aHeld = false;
     bool _sHeld = false;
     bool _dHeld = false;
-    float speed = 200.0f;
-    float bulletspeed = 10000.0f;
+    float speed = 100.0f;
     bool _shooting = false;
     cocos2d::Size _visibleSize;
     cocos2d::Vec2 _origin;

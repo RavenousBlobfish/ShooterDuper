@@ -24,6 +24,9 @@
 
 #include "HelloWorldScene.h"
 #include "Movement.h"
+#include "BackGround.h"
+#include "AlienWaves.h"
+#include <Collision.h>
 
 USING_NS_CC;
 
@@ -101,9 +104,41 @@ bool HelloWorld::init()
         this->addChild(label, 1);
     }
 
+    auto BackGround1 = BackGround::create();
+    BackGround1->Init("BackBase.png", 0.0f, 0.0f);
+    this->addChild(BackGround1, 0);
+
+    auto BackGround2 = BackGround::create();
+    BackGround2->Init("BackFarStars.png", 20.0f * _speed, 0.0f);
+    this->addChild(BackGround2, 0);
+
+    auto BackGround5 = BackGround::create();
+    BackGround5->Init("BackBlackHole.png", 30.0f * _speed, 0.4f);
+    this->addChild(BackGround5, 0);
+
+    auto BackGround4 = BackGround::create();
+    BackGround4->Init("BackCloseStars.png", 50.0f * _speed, 0.0f);
+    this->addChild(BackGround4, 0);
+
+    auto BackGround3 = BackGround::create();
+    BackGround3->Init("BackNebula.png", 80.0f * _speed, 0.6f);
+    this->addChild(BackGround3, 0);
+
+    auto BackGround6 = BackGround::create();
+    BackGround6->Init("BackWind.png", 5000.0f * _speed, 0.0f);
+    this->addChild(BackGround6, 0);
+
+    
+    auto Aliens = AlienWaves::create();
+    Aliens->Init();
+    this->addChild(Aliens, 0);
+
+
     auto movement = Movement::create();
     movement->Init();
 	this->addChild(movement, 0);
+
+    this->addChild(Collision::getInstance());
 
     return true;
 }

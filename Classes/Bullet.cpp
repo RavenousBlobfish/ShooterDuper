@@ -1,32 +1,47 @@
 #include "Bullet.h"
+#include "Collision.h"
 
 USING_NS_CC;
 void Bullet::Init(float scale)
 {
-    auto bulletT = Sprite::create("Bullet.png");
-    auto bulletB = Sprite::create("Bullet.png");
-    bulletT->setPosition(cocos2d::Vec2(17.75, 14.05) * scale);
-    bulletT->setScale(scale);
+    _bulletT = Sprite::create("Bullet.png");
+    _bulletB = Sprite::create("Bullet.png");
 
-    this->addChild(bulletT, 0);
+    Collision::getInstance()->Bullet(_bulletT, true);
+    Collision::getInstance()->Bullet(_bulletB, true);
 
-    bulletB->setPosition(cocos2d::Vec2(17.75, -14.05) * scale);
-    bulletB->setScaleX(scale);
-    bulletB->setScaleY(-scale);
+    _bulletT->setPosition(cocos2d::Vec2(17.75, 14.05) * scale);
+    _bulletT->setScale(scale);
 
-    this->addChild(bulletB, 0);
+    this->addChild(_bulletT, 0);
 
-    bulletT->getTexture()->setAliasTexParameters();
-    bulletB->getTexture()->setAliasTexParameters();
+    _bulletB->setPosition(cocos2d::Vec2(17.75, -14.05) * scale);
+    _bulletB->setScaleX(scale);
+    _bulletB->setScaleY(-scale);
+
+    this->addChild(_bulletB, 0);
+
+    _bulletT->getTexture()->setAliasTexParameters();
+    _bulletB->getTexture()->setAliasTexParameters();
 
     scheduleUpdate();
 }
 
 void Bullet::update(float delta)
-{
-	this->setPositionX(this->getPositionX() + 4000 * delta);
-	if (this->getPositionX() > Director::getInstance()->getVisibleSize().width + 100)
+{   
+    if (_bulletT != nullptr) _bulletT->setPositionX(_bulletT->getPositionX() + 4000 * delta);
+    if (_bulletB != nullptr) _bulletB->setPositionX(_bulletB->getPositionX() + 4000 * delta);
+    
+	if (_bulletT != nullptr && _bulletT->getPositionX() > Director::getInstance()->getVisibleSize().width + 100)
 	{
-		this->removeFromParentAndCleanup(true);
+        Collision::getInstance()->Bullet(_bulletT, false);
+		_bulletT->removeFromParentAndCleanup(true);
+        _bulletT = nullptr;
 	}
+    if (_bulletB != nullptr && _bulletB->getPositionX() > Director::getInstance()->getVisibleSize().width + 100)
+    {
+        Collision::getInstance()->Bullet(_bulletB, false);
+        _bulletB->removeFromParentAndCleanup(true);
+        _bulletB = nullptr;
+    }
 }

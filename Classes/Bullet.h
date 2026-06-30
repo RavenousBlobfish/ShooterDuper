@@ -9,5 +9,8 @@ public:
 	void Init(float scale);
 
 	void update(float delta) override;
+private:
+	cocos2d::Sprite* _bulletT;
+	cocos2d::Sprite* _bulletB;
 };
 

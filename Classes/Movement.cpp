@@ -1,5 +1,6 @@
 #include "Movement.h"
 #include "Bullet.h"
+#include "Collision.h"
 
 USING_NS_CC;
 
@@ -9,6 +10,7 @@ void Movement::Init()
     _origin = Director::getInstance()->getVisibleOrigin();
 
     _Spaceship = Sprite::create("Spaceship.png");
+    Collision::getInstance()->Player(_Spaceship, true);
 
     _Spaceship->setPosition(Vec2(_visibleSize.width / 2 + _origin.x, _visibleSize.height / 2 + _origin.y));
     _Spaceship->setScale(scale);

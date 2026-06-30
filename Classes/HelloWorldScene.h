@@ -39,6 +39,8 @@ public:
     
     // implement the "static create()" method manually
     CREATE_FUNC(HelloWorld);
+private:
+    float _speed = 1.0f;
 
 
 };
