@@ -10,9 +10,9 @@ void Movement::Init()
     _origin = Director::getInstance()->getVisibleOrigin();
 
     _Spaceship = Sprite::create("Spaceship.png");
-    Collision::getInstance()->Player(_Spaceship, true);
+    Collision::getInstance()->Player(this, true);
 
-    _Spaceship->setPosition(Vec2(_visibleSize.width / 2 + _origin.x, _visibleSize.height / 2 + _origin.y));
+    setPosition(Vec2(_visibleSize.width / 2 + _origin.x, _visibleSize.height / 2 + _origin.y));
     _Spaceship->setScale(scale);
 
     this->addChild(_Spaceship, 0);
@@ -78,7 +78,7 @@ void Movement::update(float delta)
 {
 	cocos2d::Vec2 net = cocos2d::Vec2(0.0f, 0.0f);
     time += delta;
-    _pPos = _Spaceship->getPosition();
+    _pPos = getPosition();
     _velocity *= pow(0.1f, delta);
     if (_wHeld)
     {
@@ -98,10 +98,15 @@ void Movement::update(float delta)
     }
     if (_shooting && time >= cooldown)
     {
-        auto newBullet = Bullet::create();
-        newBullet->Init(scale);
-        newBullet->setPosition(_pPos);
-        this->addChild(newBullet, 0);
+        auto newBulletT = Bullet::create();
+        newBulletT->Init(scale, scale);
+        newBulletT->setPosition(_pPos + cocos2d::Vec2(17.75f, 14.05f) * scale);
+        this->getParent()->addChild(newBulletT, 0);
+
+        auto newBulletB= Bullet::create();
+        newBulletB->Init(scale, -scale);
+        newBulletB->setPosition(_pPos + cocos2d::Vec2(17.75f, -14.05f) * scale);
+        this->getParent()->addChild(newBulletB, 0);
         time = 0.0;
     }
     net.normalize();
@@ -110,5 +115,5 @@ void Movement::update(float delta)
     {
 		_velocity = _velocity.getNormalized() * _maxvel;
     }
-    _Spaceship->setPosition(cocos2d::Vec2(_velocity * delta + _pPos));
+    setPosition(cocos2d::Vec2(_velocity * delta + _pPos));
 }

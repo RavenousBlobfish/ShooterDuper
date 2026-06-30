@@ -16,13 +16,13 @@ void Alien::Init(float frequency, float amplitude, float speed, float y, float s
 	auto origin = Director::getInstance()->getVisibleOrigin();
 	_alien = Sprite::create("Alien.png");
 
-	Collision::getInstance()->Alien(_alien, true);
+	Collision::getInstance()->Alien(this, true);
 
-	_alien->setScale(5.0f);
+	_alien->setScale(5.0f); 
 	this->addChild(_alien);
 	_alien->getTexture()->setAliasTexParameters();
-	_startpos = cocos2d::Vec2(origin.x + visibleSize.width + 100.0, origin.y + visibleSize.height / 2 + y * visibleSize.height);
-	_alien->setPosition(_startpos);
+	_startpos = cocos2d::Vec2(origin.x + visibleSize.width + 100.0f, origin.y + visibleSize.height / 2 + y * visibleSize.height);
+	setPosition(_startpos);
 
 	this->scheduleUpdate();
 }
@@ -30,8 +30,8 @@ void Alien::Init(float frequency, float amplitude, float speed, float y, float s
 void Alien::update(float delta)
 {
 	_time += delta;
-	_Apos = _alien->getPosition();
-	_alien->setPosition(_Apos.x - _speed * delta, _startpos.y + _amplitude * std::cos((_Apos.x - _startpos.x) / _frequency));
+	_Apos = getPosition();
+	setPosition(_Apos.x - _speed * delta, _startpos.y + _amplitude * std::cos((_Apos.x - _startpos.x) / _frequency));
 
 	if (_time >= _shoot)
 	{
@@ -43,8 +43,8 @@ void Alien::update(float delta)
 
 	if (_Apos.x < Director::getInstance()->getVisibleOrigin().x - 100.0f)
 	{
-		Collision::getInstance()->Alien(_alien, false);
+		Collision::getInstance()->Alien(this, false);
 		this->unscheduleUpdate();
-		this->removeFromParentAndCleanup(true);
+		removeFromParentAndCleanup(true);
 	}
 }
