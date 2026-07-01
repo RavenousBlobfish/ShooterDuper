@@ -32,13 +32,13 @@ void AlienWaves::update(float delta)
 		this->addChild(alien, 0);
 		_Ctime = 0.0f;
 
-		_cooldown = cocos2d::random(2, 4) / std::pow(3.0f, _time / 40.0f);
+		_cooldown = cocos2d::random(2, 4) / (_time / 10.0f + 1);
 
 		_frequency = cocos2d::random(250, 800);
 		_amplitude = cocos2d::random(0, 800);
 		_speed = cocos2d::random(300, 800) * std::pow(1.2f, _time / 40.0f);
 		_y = cocos2d::random(-0.4, 0.4);
-		_shoot = cocos2d::random(0.5f, 2.0f) / _mult;
+		_shoot = cocos2d::random(0.5f, 2.0f) / (_time / 20.0f + 1);
 		_bulletspeed = cocos2d::random(300, 800) * _mult + _speed;
 	}
 }

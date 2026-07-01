@@ -1,6 +1,7 @@
 #include "Movement.h"
 #include "Bullet.h"
 #include "Collision.h"
+#include "audio/include/AudioEngine.h"
 
 USING_NS_CC;
 
@@ -98,6 +99,8 @@ void Movement::update(float delta)
     }
     if (_shooting && time >= cooldown)
     {
+        int id = AudioEngine::play2d("shoot.mp3", false, 0.5);
+
         auto newBulletT = Bullet::create();
         newBulletT->Init(scale, scale);
         newBulletT->setPosition(_pPos + cocos2d::Vec2(17.75f, 14.05f) * scale);
@@ -115,5 +118,8 @@ void Movement::update(float delta)
     {
 		_velocity = _velocity.getNormalized() * _maxvel;
     }
-    setPosition(cocos2d::Vec2(_velocity * delta + _pPos));
+    cocos2d::Vec2 nPos = _velocity * delta + _pPos;
+    setPosition(Vec2(std::fmod(nPos.x  + _visibleSize.width + _origin.x, _origin.x + _visibleSize.width), std::fmod(nPos.y + _visibleSize.height + _origin.y, _origin.y + _visibleSize.height)));
+
+
 }

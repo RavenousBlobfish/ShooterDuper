@@ -8,9 +8,9 @@ public:
 
 	void Init();
 	void update(float delta) override;
+    cocos2d::Sprite* _Spaceship = nullptr;
 
 private:
-    cocos2d::Sprite* _Spaceship = nullptr;
     float delta = 1.0f;
     cocos2d::EventListenerKeyboard* _keyboardListener = nullptr;
     bool _wHeld = false;
@@ -23,7 +23,7 @@ private:
     cocos2d::Vec2 _origin;
     static const int scale = 5;
     cocos2d::Vec2 _pPos;
-    float cooldown = 0.1f;
+    float cooldown = 0.2f;
     float time = 0.0f;
     cocos2d::Vec2 _velocity = cocos2d::Vec2(0.0f, 0.0f);
     float _maxvel = 2500.0f;

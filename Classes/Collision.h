@@ -1,5 +1,6 @@
 #pragma once
 #include "cocos2d.h"
+#include "Stats.h"
 
 class Collision : public cocos2d::Node
 {
@@ -14,16 +15,20 @@ public:
 
 	void update(float delta) override;
 	static Collision* getInstance();
+	static void DestroyInstance();
 private:
 	std::vector<cocos2d::Node*> _Bullets;
 	std::vector<cocos2d::Node*> _AlienBullets;
 	std::vector<cocos2d::Node*> _Aliens;
 	cocos2d::Node* _Player;
+	Stats* _stats;
 	static Collision* _instance;
 
 	cocos2d::Vec2 _Pbox = cocos2d::Vec2(216, 234);
 	cocos2d::Vec2 _Abox = cocos2d::Vec2(288, 288);
 
 	cocos2d::Vec2 _Epos = cocos2d::Vec2(0, 0);
+
+
 };
 

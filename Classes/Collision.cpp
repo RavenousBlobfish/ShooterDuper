@@ -1,12 +1,21 @@
 #include "Collision.h"
 #include "cocos2d.h"
+#include "Stats.h"
+#include "audio/include/AudioEngine.h"
 USING_NS_CC;
 
 Collision* Collision::_instance = nullptr;
 
 void Collision::Player(cocos2d::Node* player, bool add)
 {
-	if (add) _Player = player;
+	if (add)
+	{
+		_Player = player;
+		_stats = Stats::create();
+		_stats->Init();
+		this->addChild(_stats, 0);
+	}
+	else _Player = nullptr;
 }
 void Collision::Bullet(cocos2d::Node* bullet, bool add)
 {
@@ -44,6 +53,16 @@ void Collision::update(float delta)
 		_Epos = alienBullets[i]->getPosition();
 		if (_box[0] < _Epos.x && _Epos.x < _box[1] && _box[2] < _Epos.y && _Epos.y < _box[3])
 		{
+			AudioEngine::play2d("hit.mp3", false, 0.5);
+			_stats->Hit(2);
+			if (_stats->_health <= 0)
+			{
+				_Player->removeFromParentAndCleanup(true);
+				Collision::getInstance()->Player(_Player, false);
+
+				_instance->unscheduleUpdate();
+
+			}
 			Collision::getInstance()->AlienBullet(alienBullets[i], false);
 			alienBullets[i]->removeFromParentAndCleanup(true);
 		}
@@ -54,6 +73,15 @@ void Collision::update(float delta)
 		_Epos = aliens[i]->getPosition();
 		if (_box[0] < _Epos.x && _Epos.x < _box[1] && _box[2] < _Epos.y && _Epos.y < _box[3])
 		{
+			AudioEngine::play2d("hit.mp3", false, 0.5);
+			_stats->Hit(5);
+			if (_stats->_health <= 0)
+			{
+				_Player->removeFromParentAndCleanup(true);
+				Collision::getInstance()->Player(_Player, false);
+
+				_instance->unscheduleUpdate();
+			}
 			Collision::getInstance()->Alien(aliens[i], false);
 			aliens[i]->removeFromParentAndCleanup(true);
 		}
@@ -69,25 +97,27 @@ void Collision::update(float delta)
 		_box[2] = _pos.y - _Abox.y / 2;
 		_box[3] = _pos.y + _Abox.y / 2;
 
+		bool alienIsDead = false;
 		bullets = _Bullets;
 		for (size_t i = 0; i < bullets.size(); i++)
 		{
-			bool alienIsDead = false;
 			_Epos = bullets[i]->getPosition();
 			if (_box[0] < _Epos.x && _Epos.x < _box[1] && _box[2] < _Epos.y && _Epos.y < _box[3])
 			{
 				alienIsDead = true;
-
+				AudioEngine::play2d("AlienDeath.mp3", false, 0.2);
 				Collision::getInstance()->Bullet(bullets[i], false);
 				bullets[i]->removeFromParentAndCleanup(true);;
 			}
-			if (alienIsDead)
-			{
-				Collision::getInstance()->Alien(aliens[a], false);
-				aliens[a]->removeFromParentAndCleanup(true);
-
-			}
 		}
+
+		if (alienIsDead)
+		{
+			_stats->UpdateScore(10);
+			Collision::getInstance()->Alien(aliens[a], false);
+			aliens[a]->removeFromParentAndCleanup(true);
+		}
+
 	}
 }
 
@@ -100,5 +130,16 @@ Collision* Collision::getInstance()
 		_instance->scheduleUpdate();
 	}
 	return _instance;
+}
+
+void Collision::DestroyInstance()
+{
+	if (_instance != NULL)
+	{
+		_instance->unscheduleUpdate();
+		_instance->removeFromParentAndCleanup(true);
+		_instance->release();
+		_instance = nullptr;
+	}
 }
 
