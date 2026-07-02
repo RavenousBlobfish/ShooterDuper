@@ -19,7 +19,11 @@ void Collision::Player(cocos2d::Node* player, bool add)
 }
 void Collision::Bullet(cocos2d::Node* bullet, bool add)
 {
-	if (add) _Bullets.push_back(bullet);
+	if (add)
+	{
+		_Bullets.push_back(bullet);
+		_stats->UpdateScore(-2);
+	}
 	else _Bullets.erase(std::remove(_Bullets.begin(), _Bullets.end(), bullet), _Bullets.end());
 }
 void Collision::Alien(cocos2d::Node* alien, bool add)
@@ -38,10 +42,10 @@ void Collision::update(float delta)
 	cocos2d::Vec2 _pos = _Player->getPosition();
 	
 	float _box[4];
-	_box[0] = _pos.x - _Pbox.x / 2;
-	_box[1] = _pos.x + _Pbox.x / 2;
-	_box[2] = _pos.y - _Pbox.y / 2;
-	_box[3] = _pos.y + _Pbox.y / 2;
+	_box[0] = _pos.x - _PlayerHitbox.x / 2;
+	_box[1] = _pos.x + _PlayerHitbox.x / 2;
+	_box[2] = _pos.y - _PlayerHitbox.y / 2;
+	_box[3] = _pos.y + _PlayerHitbox.y / 2;
 	
 
 	std::vector<cocos2d::Node*> bullets = _Bullets;
@@ -50,10 +54,10 @@ void Collision::update(float delta)
 
 	for (size_t i = 0; i < alienBullets.size(); i++)
 	{
-		_Epos = alienBullets[i]->getPosition();
-		if (_box[0] < _Epos.x && _Epos.x < _box[1] && _box[2] < _Epos.y && _Epos.y < _box[3])
+		_EnemyPosition = alienBullets[i]->getPosition();
+		if (_box[0] < _EnemyPosition.x && _EnemyPosition.x < _box[1] && _box[2] < _EnemyPosition.y && _EnemyPosition.y < _box[3])
 		{
-			AudioEngine::play2d("hit.mp3", false, 0.5);
+			AudioEngine::play2d("hit.mp3", false, 0.25);
 			_stats->Hit(2);
 			if (_stats->_health <= 0)
 			{
@@ -70,10 +74,10 @@ void Collision::update(float delta)
 
 	for (size_t i = 0; i < aliens.size(); i++)
 	{
-		_Epos = aliens[i]->getPosition();
-		if (_box[0] < _Epos.x && _Epos.x < _box[1] && _box[2] < _Epos.y && _Epos.y < _box[3])
+		_EnemyPosition = aliens[i]->getPosition();
+		if (_box[0] < _EnemyPosition.x && _EnemyPosition.x < _box[1] && _box[2] < _EnemyPosition.y && _EnemyPosition.y < _box[3])
 		{
-			AudioEngine::play2d("hit.mp3", false, 0.5);
+			AudioEngine::play2d("hit.mp3", false, 0.25);
 			_stats->Hit(5);
 			if (_stats->_health <= 0)
 			{
@@ -92,20 +96,20 @@ void Collision::update(float delta)
 	{
 		_pos = aliens[a]->getPosition();
 
-		_box[0] = _pos.x - _Abox.x / 2;
-		_box[1] = _pos.x + _Abox.x / 2;
-		_box[2] = _pos.y - _Abox.y / 2;
-		_box[3] = _pos.y + _Abox.y / 2;
+		_box[0] = _pos.x - _AlienHitbox.x / 2;
+		_box[1] = _pos.x + _AlienHitbox.x / 2;
+		_box[2] = _pos.y - _AlienHitbox.y / 2;
+		_box[3] = _pos.y + _AlienHitbox.y / 2;
 
 		bool alienIsDead = false;
 		bullets = _Bullets;
 		for (size_t i = 0; i < bullets.size(); i++)
 		{
-			_Epos = bullets[i]->getPosition();
-			if (_box[0] < _Epos.x && _Epos.x < _box[1] && _box[2] < _Epos.y && _Epos.y < _box[3])
+			_EnemyPosition = bullets[i]->getPosition();
+			if (_box[0] < _EnemyPosition.x && _EnemyPosition.x < _box[1] && _box[2] < _EnemyPosition.y && _EnemyPosition.y < _box[3])
 			{
 				alienIsDead = true;
-				AudioEngine::play2d("AlienDeath.mp3", false, 0.2);
+				AudioEngine::play2d("AlienDeath.mp3", false, 0.1);
 				Collision::getInstance()->Bullet(bullets[i], false);
 				bullets[i]->removeFromParentAndCleanup(true);;
 			}

@@ -10,7 +10,7 @@ void Alien::Init(float frequency, float amplitude, float speed, float y, float s
 	_amplitude = amplitude;
 	_frequency = frequency;
 	_speed = speed;
-	_shoot = shoot;
+	_shootfrequency = shoot;
 	_bulletspeed = bulletspeed;
 	auto visibleSize = Director::getInstance()->getVisibleSize();
 	auto origin = Director::getInstance()->getVisibleOrigin();
@@ -30,18 +30,18 @@ void Alien::Init(float frequency, float amplitude, float speed, float y, float s
 void Alien::update(float delta)
 {
 	_time += delta;
-	_Apos = getPosition();
-	setPosition(_Apos.x - _speed * delta, _startpos.y + _amplitude * std::cos((_Apos.x - _startpos.x) / _frequency));
+	_AlienPos = getPosition();
+	setPosition(_AlienPos.x - _speed * delta, _startpos.y + _amplitude * std::cos((_AlienPos.x - _startpos.x) / _frequency));
 
-	if (_time >= _shoot)
+	if (_time >= _shootfrequency)
 	{
 		auto bullet = AlienBullets::create();
-		bullet->Init(_bulletspeed, _Apos);
+		bullet->Init(_bulletspeed, _AlienPos);
 		this->getParent()->addChild(bullet, 0);
 		_time = 0.0f;
 	}
 
-	if (_Apos.x < Director::getInstance()->getVisibleOrigin().x - 100.0f)
+	if (_AlienPos.x < Director::getInstance()->getVisibleOrigin().x - 100.0f)
 	{
 		Collision::getInstance()->Alien(this, false);
 		this->unscheduleUpdate();

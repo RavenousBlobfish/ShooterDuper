@@ -24,10 +24,10 @@ private:
 	Stats* _stats;
 	static Collision* _instance;
 
-	cocos2d::Vec2 _Pbox = cocos2d::Vec2(216, 234);
-	cocos2d::Vec2 _Abox = cocos2d::Vec2(288, 288);
+	cocos2d::Vec2 _PlayerHitbox = cocos2d::Vec2(216, 234);
+	cocos2d::Vec2 _AlienHitbox = cocos2d::Vec2(288, 288);
 
-	cocos2d::Vec2 _Epos = cocos2d::Vec2(0, 0);
+	cocos2d::Vec2 _EnemyPosition = cocos2d::Vec2(0, 0);
 
 
 };

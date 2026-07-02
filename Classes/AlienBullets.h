@@ -9,8 +9,8 @@ public:
 	CREATE_FUNC(AlienBullets);
 private:
 	float _bulletspeed;
-	cocos2d::Vec2 _Apos;
-	cocos2d::Vec2 _Bpos;
+	cocos2d::Vec2 _AlienPos;
+	cocos2d::Vec2 _BulletPos;
 	cocos2d::Sprite* _bullet;
 	cocos2d::Vec2 _origin;
 };

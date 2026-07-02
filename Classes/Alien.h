@@ -13,10 +13,10 @@ private:
 	float _frequency;
 	cocos2d::Vec2 _startpos;
 	float _time;
-	float _shoot;
+	float _shootfrequency;
 	float _bulletspeed;
 	cocos2d::Sprite* _alien;
-	cocos2d::Vec2 _Apos;
-	cocos2d::Vec2 _Bpos;
+	cocos2d::Vec2 _AlienPos;
+	cocos2d::Vec2 _BulletPos;
 };
 

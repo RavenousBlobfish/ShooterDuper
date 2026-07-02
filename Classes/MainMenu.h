@@ -9,9 +9,9 @@ public:
 	void menuCloseCallback(Ref* pSender);
 	void StartGame(Ref* pSender);
 private:
-	cocos2d::Sprite* _background;
-	cocos2d::Menu* _menu;
-	int _menuID;
-	int _prevID;
+	cocos2d::Menu* _menu = nullptr;
+	int _menuMusicID;
+	int _previousMusicID;
+	cocos2d::Sprite* _title = nullptr;
 };
 

@@ -5,7 +5,7 @@ USING_NS_CC;
 void AlienBullets::Init(float bulletspeed, cocos2d::Vec2 Apos)
 {
 	_bulletspeed = bulletspeed;
-	_Apos = Apos;
+	_AlienPos = Apos;
 	_origin = Director::getInstance()->getVisibleOrigin();
 
 	_bullet = Sprite::create("AlienBullet.png");
@@ -13,7 +13,7 @@ void AlienBullets::Init(float bulletspeed, cocos2d::Vec2 Apos)
 	Collision::getInstance()->AlienBullet(this, true);
 
 	_bullet->setScale(5.0f);
-	setPosition(_Apos);
+	setPosition(_AlienPos);
 	_bullet->getTexture()->setAliasTexParameters();
 	this->addChild(_bullet);
 
@@ -22,10 +22,10 @@ void AlienBullets::Init(float bulletspeed, cocos2d::Vec2 Apos)
 
 void AlienBullets::update(float delta)
 {
-	_Bpos = getPosition();
-	setPosition(cocos2d::Vec2(_Bpos.x - _bulletspeed * delta, _Bpos.y));
+	_BulletPos = getPosition();
+	setPosition(cocos2d::Vec2(_BulletPos.x - _bulletspeed * delta, _BulletPos.y));
 
-	if (_Bpos.x < _origin.x - 100)
+	if (_BulletPos.x < _origin.x - 100)
 	{
 		Collision::getInstance()->AlienBullet(this, false);
 		this->removeFromParentAndCleanup(true);
