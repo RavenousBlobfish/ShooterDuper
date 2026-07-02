@@ -22,6 +22,8 @@ public:
 	void onKeyUp(cocos2d::Controller* controller, int keyCode, cocos2d::Event* event);
 	void onAxisEvent(cocos2d::Controller* controller, int keyCode, cocos2d::Event* event);
 
+	std::string deviceName;
+
 private:
 	float m_X_a = 0.0f;
 	float m_X_d = 0.0f;

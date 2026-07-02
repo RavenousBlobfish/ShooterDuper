@@ -78,6 +78,11 @@ void GamepadInputComponent::onDisconnectedController(cocos2d::Controller* contro
 
 void GamepadInputComponent::onKeyDown(cocos2d::Controller* controller, int keyCode, cocos2d::Event* event)
 {
+    //deviceName = controller->getDeviceName();
+    //auto _Combo = Label::createWithTTF(deviceName.c_str(), "fonts/pixel.ttf", 50);
+    //_Combo->setPosition(Vec2(200, 200));
+    //this->addChild(_Combo, 1);
+
     if (keyCode == Controller::Key::BUTTON_A)
     {
         m_FirePressed = true;
